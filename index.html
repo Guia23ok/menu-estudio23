@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Restaurante Demo</title>
+
+<!-- Font Awesome para íconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f3f3f3;
+}
+
+header{
+background:url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0");
+background-size:cover;
+background-position:center;
+color:white;
+padding:80px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:40px;
+margin:0;
+}
+
+header p{
+font-size:18px;
+}
+
+.language{
+margin-top:10px;
+}
+
+.language button{
+padding:6px 12px;
+margin:3px;
+cursor:pointer;
+border:none;
+border-radius:5px;
+}
+
+.info{
+background:white;
+text-align:center;
+padding:15px;
+}
+
+.categories{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+padding:10px;
+background:white;
+}
+
+.categories button{
+background:#eee;
+border:none;
+padding:10px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.categories button.active{
+background:#ff5a00;
+color:white;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.product{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.product-content{
+padding:10px;
+}
+
+.price{
+font-weight:bold;
+margin:5px 0;
+}
+
+button.add{
+background:#ff5a00;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:8px 0;
+}
+
+.total{
+font-size:20px;
+font-weight:bold;
+margin-top:10px;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+
+/* Botones de contacto con íconos */
+.contact-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:5px;
+  padding:8px 12px;
+  background:#ff5a00;
+  color:white;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+.contact-btn i{
+  font-size:16px;
+}
+.contact-btn:hover{
+  background:#e04e00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1 id="title">Restaurante Demo</h1>
+
+<p id="subtitle">Comida fresca y deliciosa</p>
+
+<div class="language">
+
+<button onclick="setLang('es')">Español</button>
+<button onclick="setLang('en')">English</button>
+
+</div>
+
+</header>
+
+<div class="info">
+
+<p id="address">📍 Calle Principal 123, España</p>
+<p id="hours">🕒 Lunes a Domingo 12:00 - 23:00</p>
+
+<!-- Botones de contacto -->
+<a href="https://wa.me/34600000000" target="_blank" class="contact-btn">
+  <i class="fab fa-whatsapp"></i> WhatsApp
+</a>
+<a href="https://www.instagram.com/tu_usuario" target="_blank" class="contact-btn">
+  <i class="fab fa-instagram"></i> Instagram
+</a>
+<a href="https://www.tuweb.com" target="_blank" class="contact-btn">
+  <i class="fas fa-globe"></i> Web
+</a>
+<a href="https://goo.gl/maps/tuubicacion" target="_blank" class="contact-btn">
+  <i class="fas fa-map-marker-alt"></i> Ubicación
+</a>
+
+</div>
+
+<div class="categories" id="categories"></div>
+
+<div class="menu" id="menu"></div>
+
+<div class="cart">
+
+<h2 id="cartTitle">Tu pedido</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total €<span id="total">0</span>
+</div>
+
+<h3 id="clientTitle">Datos del cliente</h3>
+
+<label id="nameLabel">Nombre</label>
+<input id="name">
+
+<label id="phoneLabel">Teléfono</label>
+<input id="phoneClient">
+
+<label id="typeLabel">Tipo de pedido</label>
+
+<select id="orderType" onchange="toggleFields()">
+<option value="delivery">Delivery</option>
+<option value="pickup">Recoger en local</option>
+<option value="table">Reservar mesa</option>
+</select>
+
+<div id="addressField">
+
+<label id="addressLabel">Dirección</label>
+<input id="clientAddress">
+
+</div>
+
+<div id="reservationFields" style="display:none">
+
+<label id="dateLabel">Fecha</label>
+<input type="date" id="date">
+
+<label id="timeLabel">Hora</label>
+<input type="time" id="time">
+
+</div>
+
+<button onclick="sendOrder()" id="orderBtn">
+Enviar por WhatsApp
+</button>
+
+</div>
+
+<footer>
+
+<p id="footerText">Todos los derechos reservados</p>
+
+</footer>
+
+<script>
+
+let lang="es"
+let currentCategory="all"
+
+const translations={
+
+es:{
+title:"Restaurante Demo",
+subtitle:"Comida fresca y deliciosa",
+address:"📍 Calle Principal 123, España",
+hours:"🕒 Lunes a Domingo 12:00 - 23:00",
+cart:"Tu pedido",
+client:"Datos del cliente",
+name:"Nombre",
+phone:"Teléfono",
+type:"Tipo de pedido",
+addressField:"Dirección",
+date:"Fecha",
+time:"Hora",
+order:"Enviar por WhatsApp",
+footer:"Todos los derechos reservados",
+delivery:"Delivery",
+pickup:"Recoger en local",
+table:"Reservar mesa",
+categories:{
+all:"Todo",
+burgers:"Hamburguesas",
+pizza:"Pizzas",
+pasta:"Pastas",
+dessert:"Postres"
+}
+},
+
+en:{
+title:"Demo Restaurant",
+subtitle:"Fresh and delicious food",
+address:"📍 Main Street 123, Spain",
+hours:"🕒 Monday to Sunday 12:00 - 23:00",
+cart:"Your order",
+client:"Customer details",
+name:"Name",
+phone:"Phone",
+type:"Order type",
+addressField:"Address",
+date:"Date",
+time:"Time",
+order:"Send via WhatsApp",
+footer:"All rights reserved",
+delivery:"Delivery",
+pickup:"Pickup at restaurant",
+table:"Table reservation",
+categories:{
+all:"All",
+burgers:"Burgers",
+pizza:"Pizzas",
+pasta:"Pasta",
+dessert:"Desserts"
+}
+}
+
+}
+
+function setLang(l){
+
+lang=l
+
+document.getElementById("title").innerText=translations[l].title
+document.getElementById("subtitle").innerText=translations[l].subtitle
+document.getElementById("address").innerText=translations[l].address
+document.getElementById("hours").innerText=translations[l].hours
+document.getElementById("cartTitle").innerText=translations[l].cart
+document.getElementById("clientTitle").innerText=translations[l].client
+document.getElementById("nameLabel").innerText=translations[l].name
+document.getElementById("phoneLabel").innerText=translations[l].phone
+document.getElementById("typeLabel").innerText=translations[l].type
+document.getElementById("addressLabel").innerText=translations[l].addressField
+document.getElementById("dateLabel").innerText=translations[l].date
+document.getElementById("timeLabel").innerText=translations[l].time
+document.getElementById("orderBtn").innerText=translations[l].order
+
+const select=document.getElementById("orderType")
+select.options[0].text=translations[l].delivery
+select.options[1].text=translations[l].pickup
+select.options[2].text=translations[l].table
+
+renderCategories()
+renderMenu()
+
+}
+
+const products=[
+
+{cat:"burgers",es:"Hamburguesa clásica",en:"Classic Burger",price:9,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd"},
+{cat:"pizza",es:"Pizza Margarita",en:"Margherita Pizza",price:10,img:"https://images.unsplash.com/photo-1548365328-9f547fb0953d"},
+{cat:"pizza",es:"Pizza Pepperoni",en:"Pepperoni Pizza",price:11,img:"https://images.unsplash.com/photo-1604382354936-07c5d9983bd3"},
+{cat:"pasta",es:"Pasta Carbonara",en:"Carbonara Pasta",price:13,img:"https://images.unsplash.com/photo-1608756687911-aa1599ab3bd9"},
+{cat:"dessert",es:"Cheesecake",en:"Cheesecake",price:6,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307"}
+
+]
+
+let cart=[]
+
+function renderCategories(){
+
+const c=document.getElementById("categories")
+c.innerHTML=""
+
+Object.keys(translations[lang].categories).forEach(cat=>{
+c.innerHTML+=`
+<button onclick="filterCategory('${cat}')"
+class="${cat==currentCategory?'active':''}">
+${translations[lang].categories[cat]}
+</button>
+`
+})
+
+}
+
+function filterCategory(cat){
+
+currentCategory=cat
+
+renderCategories()
+renderMenu()
+
+}
+
+function renderMenu(){
+
+const menu=document.getElementById("menu")
+
+menu.innerHTML=""
+
+products.forEach((p,i)=>{
+
+if(currentCategory!="all" && p.cat!=currentCategory)return
+
+menu.innerHTML+=`
+<div class="product">
+<img src="${p.img}">
+<div class="product-content">
+<h3>${p[lang]}</h3>
+<div class="price">€${p.price}</div>
+<button class="add" onclick="addToCart(${i})">+</button>
+</div>
+</div>
+`
+
+})
+
+}
+
+function addToCart(i){
+
+cart.push(products[i])
+
+updateCart()
+
+}
+
+function updateCart(){
+
+const items=document.getElementById("cartItems")
+
+items.innerHTML=""
+
+let total=0
+
+cart.forEach(p=>{
+
+items.innerHTML+=`
+<div class="cart-item">
+<span>${p[lang]}</span>
+<span>€${p.price}</span>
+</div>
+`
+
+total+=p.price
+
+})
+
+document.getElementById("total").innerText=total
+
+}
+
+function toggleFields(){
+
+const type=document.getElementById("orderType").value
+
+document.getElementById("addressField").style.display=
+type=="delivery"?"block":"none"
+
+document.getElementById("reservationFields").style.display=
+type=="table"?"block":"none"
+
+}
+
+function sendOrder(){
+
+let msg=(lang=="es"?"Pedido":"Order")+":%0A"
+
+cart.forEach(p=>{
+msg+=p[lang]+" €"+p.price+"%0A"
+})
+
+msg+="%0A"
+
+msg+=(lang=="es"?"Nombre":"Name")+": "+document.getElementById("name").value+"%0A"
+msg+=(lang=="es"?"Teléfono":"Phone")+": "+document.getElementById("phoneClient").value+"%0A"
+msg+=(lang=="es"?"Tipo":"Type")+": "+document.getElementById("orderType").value+"%0A"
+msg+=(lang=="es"?"Dirección":"Address")+": "+document.getElementById("clientAddress").value+"%0A"
+msg+=(lang=="es"?"Fecha":"Date")+": "+document.getElementById("date").value+"%0A"
+msg+=(lang=="es"?"Hora":"Time")+": "+document.getElementById("time").value
+
+window.open("https://wa.me/34600000000?text="+msg)
+
+}
+
+renderCategories()
+renderMenu()
+
+</script>
+
+</body>
+</html>
